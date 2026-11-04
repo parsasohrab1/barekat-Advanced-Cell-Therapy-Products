@@ -1,0 +1,94 @@
+{
+  "reps": 30,
+  "cohorts": {
+    "same_distribution": {
+      "M1": {
+        "threshold": ">= 0.6",
+        "mean": 0.6596,
+        "min": 0.6104,
+        "max": 0.6924,
+        "pass_rate": 1.0
+      },
+      "M2": {
+        "threshold": ">= 0.9",
+        "mean": 0.9629,
+        "min": 0.9225,
+        "max": 1.0049,
+        "pass_rate": 1.0
+      },
+      "M3": {
+        "threshold": "<= 0.1",
+        "mean": 0.0564,
+        "min": 0.0361,
+        "max": 0.0848,
+        "pass_rate": 1.0
+      },
+      "M4": {
+        "threshold": "<= 0.0",
+        "mean": -0.0157,
+        "min": -0.0271,
+        "max": -0.0025,
+        "pass_rate": 1.0
+      },
+      "M5": {
+        "threshold": ">= 0.55",
+        "mean": 0.6156,
+        "min": 0.5716,
+        "max": 0.6524,
+        "pass_rate": 1.0
+      },
+      "M6": {
+        "threshold": ">= 0.58",
+        "mean": 0.6096,
+        "min": 0.5097,
+        "max": 0.664,
+        "pass_rate": 0.767
+      }
+    },
+    "shifted_site": {
+      "M1": {
+        "threshold": ">= 0.6",
+        "mean": 0.6204,
+        "min": 0.5906,
+        "max": 0.6522,
+        "pass_rate": 0.833
+      },
+      "M2": {
+        "threshold": ">= 0.9",
+        "mean": 0.941,
+        "min": 0.886,
+        "max": 0.9917,
+        "pass_rate": 0.967
+      },
+      "M3": {
+        "threshold": "<= 0.1",
+        "mean": 0.0469,
+        "min": 0.0202,
+        "max": 0.092,
+        "pass_rate": 1.0
+      },
+      "M4": {
+        "threshold": "<= 0.0",
+        "mean": -0.0096,
+        "min": -0.0174,
+        "max": -0.0032,
+        "pass_rate": 1.0
+      },
+      "M5": {
+        "threshold": ">= 0.55",
+        "mean": 0.5788,
+        "min": 0.5492,
+        "max": 0.6039,
+        "pass_rate": 0.967
+      },
+      "M6": {
+        "threshold": ">= 0.58",
+        "mean": 0.5873,
+        "min": 0.5342,
+        "max": 0.6306,
+        "pass_rate": 0.633
+      }
+    }
+  },
+  "all_model_criteria_pass_rate": 0.433
+}

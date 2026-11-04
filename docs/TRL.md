@@ -1,7 +1,8 @@
 # Technology Readiness Level (TRL) Assessment
 
 **Product:** barekat Advanced Cell Therapy Products (CAR-T design and simulation platform), v0.3.0
-**Claimed level:** **TRL 5**, for the software decision-support system, validated in a simulated operational environment.
+**Claimed level (original):** TRL 5, for the software decision-support system, validated in a simulated operational environment.
+**Level supported by an independent re-run:** **TRL 4**. The TRL 5 acceptance criteria did not reproduce on a second host, and the model criteria pass in only 43% of fresh-seed repetitions (section 7). All data are synthetic.
 **Evidence:** [`docs/validation/TRL5_REPORT.md`](validation/TRL5_REPORT.md) (regenerate with `make validate-trl5`).
 
 ## 1. Level definitions used
@@ -57,3 +58,22 @@ The first run failed M1 (absolute AUC >= 0.65) and M5 (balanced accuracy >= 0.60
 3. Stand up the full compose stack (Postgres/MinIO/Redis/worker) in staging and run the same system check against it.
 4. Enable PHI encryption, retention and deletion; threat-model review; pen test.
 5. Clinician usability study (HITL review of narratives), then a shadow-mode pilot at one site.
+
+## 7. Independent re-run and seed sensitivity (2026-11-04)
+
+**Re-run on a second host** (Linux, Python 3.13, numpy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1; the repo's CI uses Python 3.12). The 19 unit tests pass. `python scripts/validate_trl5.py` gave the same system results (S1-S6 pass, p95 latency 0.093 s) but a different trained model: the result is deterministic on that host (two runs identical) and differs from the committed report. On the shifted-site cohort the worst CAR-type subgroup AUC (M6) was **0.5596 against a threshold of 0.58 (FAIL)**; shifted-site AUC was 0.602 (threshold 0.60, pass by 0.002) and AUC/oracle 0.918 (committed 0.943). The script exits with "TRL-5 criteria: NOT MET".
+
+**Seed sensitivity** (`scripts/seed_sensitivity.py`, 30 repetitions, each with new development and cohort seeds; results in `docs/validation/seed_sensitivity.json`). Pass rate per criterion:
+
+| Criterion | Same-distribution cohort | Shifted-site cohort |
+|-----------|--------------------------|---------------------|
+| M1 AUC >= 0.60 | 1.00 | 0.83 |
+| M2 AUC/oracle >= 0.90 | 1.00 | 0.97 |
+| M3 ECE <= 0.10 | 1.00 | 1.00 |
+| M4 Brier below baseline | 1.00 | 1.00 |
+| M5 balanced accuracy >= 0.55 | 1.00 | 0.97 |
+| M6 worst subgroup AUC >= 0.58 | 0.77 | 0.63 |
+
+All twelve model criteria passed together in **13 of 30 repetitions (43%)**. The committed "all criteria met" is therefore one favourable draw, not a stable property of the model. Subgroup AUC (M6) is the weak point: each CAR-type subgroup has only a few hundred patients.
+
+**Consequence.** The software chain (S1-S6, RBAC, audit, serving the trained model) is reproducible. The model-quality claim at TRL 5 is not. The level is set to TRL 4 until the model criteria hold across seeds, for example by a larger validation cohort, a pre-specified pass rule over repetitions instead of one seed, or a subgroup criterion with a confidence bound. Thresholds were not changed here.
