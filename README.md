@@ -1,6 +1,6 @@
 # barekat-Advanced-Cell-Therapy-Products
 
-Platform for designing and simulating personalized cell therapies (CAR-T) — version **0.3** — **TRL 5** (integrated system validated in a simulated operational environment; [evidence](docs/TRL.md)).
+Platform for designing and simulating personalized cell therapies (CAR-T) — version **0.3** — **TRL 4** on an independent re-run (the original TRL 5 claim did not reproduce across seeds; [evidence and limits](docs/TRL.md)). All data are synthetic.
 
 ## Features
 
@@ -48,6 +48,8 @@ curl -X POST http://localhost:8000/api/v1/therapy/plan \
 
 ## Documentation
 
+- [BRS](docs/BRS.md) and [SRS](docs/SRS.md)
+- [Manuscript](docs/ARTICLE.md)
 - [Architecture & roadmap](docs/ARCHITECTURE.md)
 - [API](docs/API.md)
 - [Infrastructure](docs/INFRASTRUCTURE.md)
